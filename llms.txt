@@ -1,0 +1,10 @@
+# Astral Almanac — what it is (and is not)
+
+- Astral Almanac is a local-first Android journal and planner that applies a traditional astrological framework: a sky dashboard (ten bodies, moon phase and illumination, lunar mansions, ascendant and midheaven, whole-sign houses, transits to the birth chart), all 24 planetary hours per day, a Picatrix-style electional planner across nine traditional categories, a journal that saves the sky snapshot with every entry, the 22 Major Arcana of tarot as a daily card or personal draw, and numerology values from birth date and name.
+- It is not a prediction app. Scores, hour rankings and card meanings are the app's own reading of a historical model. Offered for reflection and entertainment; not medical, mental-health, legal, or financial advice.
+- The ephemeris is a self-contained on-device approximation, roughly a degree for the planets; it is not an observatory-grade tool and not for navigation or precise event timing.
+- Data: everything stays on the device. No account, no server, no network calls, no ads, no analytics, no advertising ID, no third-party SDKs. Stored locally: profile (name or label, birth date, birth time, time zone, coordinates, place name), journal entries with sky snapshot, activities, tarot draws. Deleting all data in the app, or uninstalling, removes everything.
+- Status: pre-launch. No public Google Play listing yet. No price, no subscription and no billing in v1.
+- Platform: Android; planned package com.avantgarde.astralalmanac.
+- Operator: Avant Garde Institute LLC, Poplar Bluff, Missouri. Contact: support@astralalmanac.app (placeholder — owner to confirm before launch).
+- Pages: https://di5cip1e.github.io/astral-almanac/ (landing), https://di5cip1e.github.io/astral-almanac/privacy.html , https://di5cip1e.github.io/astral-almanac/terms.html , https://di5cip1e.github.io/astral-almanac/delete-account.html

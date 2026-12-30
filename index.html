@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Almanac — Sky-aware journal, planetary hours and tarot, kept on your phone</title>
+<meta name="description" content="Astral Almanac is a quiet, sky-aware journal and planner for Android: sky dashboard, planetary hours, Picatrix-style timing, a journal that saves the sky with every entry, tarot and numerology. Local-first — no account, no cloud.">
+<link rel="canonical" href="https://di5cip1e.github.io/astral-almanac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Astral Almanac">
+<meta property="og:title" content="Astral Almanac — Sky-aware journal and planner">
+<meta property="og:description" content="Sky dashboard, planetary hours, traditional timing planner, a journal that keeps the sky beside what you wrote, tarot and numerology. Everything stays on your phone.">
+<meta property="og:url" content="https://di5cip1e.github.io/astral-almanac/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Astral Almanac — Sky-aware journal and planner">
+<meta name="twitter:description" content="Sky dashboard, planetary hours, traditional timing planner, a journal that keeps the sky beside what you wrote, tarot and numerology. Everything stays on your phone.">
+<!-- astral-almanac-pages v1 · 2026-12-30 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Avant Garde Institute LLC",
+      "url": "https://di5cip1e.github.io/astral-almanac/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Poplar Bluff", "addressRegion": "MO", "addressCountry": "US" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Astral Almanac",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android",
+      "url": "https://di5cip1e.github.io/astral-almanac/",
+      "description": "A quiet, sky-aware journal and planner: sky dashboard, planetary hours, traditional electional timing, a journal that saves the sky with every entry, daily tarot and numerology. Local-first; data stays on the device.",
+      "publisher": { "@type": "Organization", "name": "Avant Garde Institute LLC" }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg-canvas: #0B0918;
+    --bg-surface: #15112C;
+    --bg-raise: #1C1740;
+    --border-subtle: #2A2350;
+    --accent-gold: #E5B869;
+    --accent-gold-glow: rgba(229, 184, 105, 0.20);
+    --accent-lilac: #A99BFF;
+    --text-primary: #F4F1FA;
+    --text-muted: #A29DBB;
+    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% -5%, #251C57 0%, transparent 70%),
+      var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -9999px; }
+
+  /* Header */
+  header.top {
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(11, 9, 24, 0.9);
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1120px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: var(--text-primary); letter-spacing: 0.02em; }
+  .brand:hover { text-decoration: none; }
+  .brand .mark {
+    width: 36px; height: 36px; border-radius: 9px; flex: 0 0 36px;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #322A6B, #120F2A 75%);
+    border: 1px solid #3B3272;
+    color: var(--accent-gold); font-size: 1.15rem; line-height: 1;
+  }
+  .brand .gold { color: var(--accent-gold); }
+  nav.top-links { display: flex; gap: 22px; font-size: 0.92rem; }
+  nav.top-links a { color: var(--text-muted); }
+  nav.top-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 52px; align-items: center; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-gold); margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.08;
+    margin: 0 0 20px; font-weight: 700;
+  }
+  h1 .gold { color: var(--accent-gold); }
+  .subhead { color: var(--text-muted); font-size: 1.12rem; max-width: 34rem; margin: 0 0 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn-primary {
+    display: inline-block; background: var(--accent-gold); color: #17121F;
+    font-weight: 700; padding: 14px 26px; border-radius: 10px; font-size: 1rem;
+    box-shadow: 0 0 24px var(--accent-gold-glow);
+  }
+  .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+  .btn-primary.disabled {
+    background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-subtle);
+    box-shadow: none; cursor: default;
+  }
+  .btn-ghost {
+    display: inline-block; color: var(--text-primary); border: 1px solid var(--border-subtle);
+    padding: 13px 24px; border-radius: 10px; font-weight: 600;
+  }
+  .btn-ghost:hover { border-color: var(--accent-gold); text-decoration: none; }
+  .limits-note { margin-top: 22px; font-size: 0.9rem; color: var(--text-muted); }
+  .limits-note strong { color: var(--text-primary); }
+  .disclaimer-line { margin: 0 0 22px; padding: 12px 16px; border-left: 3px solid var(--accent-gold); background: rgba(229,184,105,0.06); border-radius: 0 8px 8px 0; font-size: 0.9rem; color: var(--text-muted); max-width: 34rem; }
+  .disclaimer-line strong { color: var(--text-primary); }
+
+  /* Hero sky panel (CSS only, no image) */
+  .sky-panel {
+    background: linear-gradient(160deg, #1A1640 0%, #120E2C 60%, #0C0A1E 100%);
+    border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 24px 22px;
+    position: relative; overflow: hidden;
+  }
+  .sky-panel::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,0.55) 50%, transparent 50%),
+      radial-gradient(1px 1px at 78% 14%, rgba(255,255,255,0.40) 50%, transparent 50%),
+      radial-gradient(1px 1px at 44% 8%, rgba(255,255,255,0.35) 50%, transparent 50%),
+      radial-gradient(1px 1px at 88% 62%, rgba(255,255,255,0.30) 50%, transparent 50%),
+      radial-gradient(1px 1px at 22% 76%, rgba(255,255,255,0.25) 50%, transparent 50%),
+      radial-gradient(1px 1px at 64% 88%, rgba(255,255,255,0.28) 50%, transparent 50%);
+    pointer-events: none;
+  }
+  .sky-panel > * { position: relative; }
+  .sky-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-lilac); margin: 0 0 4px; }
+  .sky-date { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 18px; font-weight: 600; }
+  .sky-moon { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; }
+  .moon-glyph {
+    width: 52px; height: 52px; border-radius: 50%; flex: 0 0 52px;
+    background: radial-gradient(circle at 68% 34%, #F6E7C2 0%, #E5B869 46%, #8E7239 78%, #2A2140 100%);
+    box-shadow: 0 0 26px rgba(229,184,105,0.28);
+  }
+  .sky-moon p { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+  .sky-moon strong { color: var(--text-primary); display: block; font-size: 0.98rem; }
+  table.hours { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.hours caption { caption-side: top; text-align: left; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 8px; }
+  table.hours th, table.hours td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border-subtle); }
+  table.hours th { color: var(--text-muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  table.hours tr:last-child td { border-bottom: none; }
+  table.hours td.gold { color: var(--accent-gold); font-weight: 600; }
+  .panel-caption { margin: 14px 0 0; font-size: 0.78rem; color: var(--text-muted); }
+
+  /* Sections */
+  section.block { padding: 64px 0; border-top: 1px solid var(--border-subtle); }
+  h2.section-title { font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin: 0 0 12px; }
+  .section-lede { color: var(--text-muted); max-width: 44rem; margin: 0 0 36px; }
+
+  /* Feature grid */
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 24px; }
+  .feature-card h3 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.05rem; }
+  .feature-card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
+  .feature-card .glyph { color: var(--accent-gold); font-family: var(--font-mono); font-size: 1.25rem; display: block; margin-bottom: 12px; }
+
+  /* Sample day table section */
+  .sample-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; }
+  .sample-head { padding: 22px 26px; border-bottom: 1px solid var(--border-subtle); }
+  .sample-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin: 0 0 6px; }
+  .sample-head h3 { font-family: var(--font-display); margin: 0; font-size: 1.1rem; }
+  .sample-body { padding: 8px 26px 22px; }
+  table.sample { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  table.sample th, table.sample td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border-subtle); }
+  table.sample th { color: var(--text-muted); font-weight: 500; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  table.sample tr:last-child td { border-bottom: none; }
+  table.sample td.amber { color: var(--accent-gold); font-weight: 600; }
+  table.sample td.num { font-family: var(--font-mono); color: var(--text-muted); }
+
+  /* Honest limits */
+  .limits-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-gold); border-radius: 12px; padding: 26px; }
+  .limits-box strong { color: var(--text-primary); }
+  .limits-box p { color: var(--text-muted); margin: 0 0 12px; }
+  .limits-box p:last-child { margin-bottom: 0; }
+
+  /* Privacy strip */
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .trust-item { border-top: 2px solid var(--accent-gold); padding-top: 16px; }
+  .trust-item h3 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.05rem; }
+  .trust-item p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  /* Footer */
+  footer.site { border-top: 1px solid var(--border-subtle); padding: 44px 0 56px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  footer.site h4 { font-family: var(--font-display); margin: 0 0 12px; font-size: 0.98rem; }
+  footer.site p, footer.site li { color: var(--text-muted); font-size: 0.92rem; }
+  footer.site ul { list-style: none; padding: 0; margin: 0; }
+  footer.site li { margin: 0 0 8px; }
+  .footer-bottom { margin-top: 36px; color: var(--text-muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom .gold { color: var(--accent-gold); }
+  .todo-note { display: inline-block; margin-top: 10px; font-size: 0.78rem; color: #F2D9A4; background: rgba(229,184,105,0.10); border: 1px dashed rgba(229,184,105,0.45); border-radius: 6px; padding: 7px 10px; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .feature-grid, .trust-grid, .faq-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav.top-links { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#features">Skip to features</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">✦</span>
+      <span>Astral <span class="gold">Almanac</span></span>
+    </a>
+    <nav class="top-links" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#day">A day page</a>
+      <a href="#limits">Honest limits</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Sky journal · Planetary hours · Tarot · Android</p>
+      <h1>A quiet, sky-aware <span class="gold">almanac</span> for your phone.</h1>
+      <p class="subhead">Astral Almanac computes the sky for your place and keeps what you write beside it — so you can look back and see what the day looked like when you wrote it down. No account. No cloud. Nothing leaves the device.</p>
+      <p class="disclaimer-line"><strong>For reflection and entertainment.</strong> Astrology and tarot here are a traditional framework for thinking things over — not professional, financial, legal, or health advice, and not a prediction of events.</p>
+      <div class="cta-row">
+        <span class="btn-primary disabled" aria-disabled="true" title="The Google Play listing is not public yet.">Get it on Google Play — coming soon</span>
+        <a class="btn-ghost" href="#features">See what's inside</a>
+      </div>
+      <p class="limits-note" style="margin-top:16px;">Pre-launch. There is no Play listing yet, so this badge is not a link. When the listing goes live, this page will point to it.</p>
+      <p class="limits-note"><strong>Private by design.</strong> There is no sign-up, no analytics, no advertising ID, and no third-party service in the app. Read the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="sky-panel" role="img" aria-label="Illustration of the Astral Almanac day panel: moon phase, day ruler and a list of planetary hours. Values are illustrative.">
+      <p class="sky-label">Day page · illustration</p>
+      <p class="sky-date">Sample day — illustrative values</p>
+      <div class="sky-moon">
+        <span class="moon-glyph" aria-hidden="true"></span>
+        <p><strong>Waxing gibbous · 78% lit</strong>Day ruler: Jupiter · Hour ruler: Venus</p>
+      </div>
+      <table class="hours">
+        <caption>Planetary hours (sample)</caption>
+        <thead>
+          <tr><th scope="col">Hour</th><th scope="col">Ruler</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Jupiter</td><td class="gold">Day ruler — favorable start</td></tr>
+          <tr><td class="num">2</td><td>Mars</td><td>Steady, head-down work</td></tr>
+          <tr><td class="num">3</td><td>Sun</td><td>Visibility, correspondence</td></tr>
+          <tr><td class="num">4</td><td>Venus</td><td class="gold">Good for a hard conversation</td></tr>
+          <tr><td class="num">5</td><td>Mercury</td><td>Reading, drafting, errands</td></tr>
+        </tbody>
+      </table>
+      <p class="panel-caption">Codes are drawn from a sample date. Yours will differ — the app computes them from your location and time zone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="block" id="features">
+  <div class="wrap">
+    <h2 class="section-title">What's inside</h2>
+    <p class="section-lede">Six small tools that share one idea: the sky is a frame for paying attention. They are built to be read, not to make claims about what will happen.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">☉</span>
+        <h3>Sky dashboard</h3>
+        <p>A self-contained ephemeris for the ten classical and modern bodies: positions, moon phase and illumination, lunar mansions, ascendant and midheaven, whole-sign houses, and transits to your birth chart. Computed on the device; positions are approximate (to roughly a degree for the planets).</p>
+      </div>
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">◔</span>
+        <h3>Planetary hours</h3>
+        <p>All 24 planetary hours for the day, each with its ruler and the traditional notes for that ruler. The day and hour rulers are calculated from your location's sunrise and sunset, not from a fixed clock.</p>
+      </div>
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">◈</span>
+        <h3>Picatrix-style planner</h3>
+        <p>Nine traditional electional categories — study, writing, travel, creativity, love, career, courage, release and more — scored against planetary day, planetary hour, moon phase and void-of-course. See the best windows in the coming week and put an intention into one.</p>
+      </div>
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">✎</span>
+        <h3>Sky-aware journal</h3>
+        <p>Write freely, add a mood, tag the entry. The sky at the moment of writing is saved with it, so every entry carries its own snapshot: positions, moon, ruler of the day. Gentle guided questions when a page is short.</p>
+      </div>
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">✧</span>
+        <h3>Daily tarot</h3>
+        <p>The twenty-two Major Arcana, a card for the day, and your own draws with a short note on each card's traditional attribution. Your draw history stays on the device with your questions.</p>
+      </div>
+      <div class="feature-card">
+        <span class="glyph" aria-hidden="true">№</span>
+        <h3>Numerology</h3>
+        <p>Number values derived from your birth date and name, with a plain-language note on how each number is arrived at — a reading aid, not a verdict about your character or your future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A DAY PAGE / SAMPLE -->
+<section class="block" id="day" style="padding-top:0; border-top:none;">
+  <div class="wrap">
+    <h2 class="section-title">A day, read closely</h2>
+    <p class="section-lede">Every day page carries the same few rows: the ruler of the day, the moon's phase and mansion, and the 24 hours with their rulers. The planner ranks the next week's windows against the same model.</p>
+    <div class="sample-card">
+      <div class="sample-head">
+        <p class="sample-tag">Sample · illustrative values, not a real result</p>
+        <h3>Planner windows (sample week)</h3>
+      </div>
+      <div class="sample-body">
+        <table class="sample">
+          <thead>
+            <tr><th scope="col">Window</th><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Why it scored</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">Tue 10:20–11:15</td><td>Study &amp; Writing</td><td class="amber">82</td><td>Mercury hour on a Mercury day; waxing moon</td></tr>
+            <tr><td class="num">Wed 07:45–08:40</td><td>Career &amp; Honour</td><td class="amber">76</td><td>Sun hour; Moon not void-of-course</td></tr>
+            <tr><td class="num">Thu 18:10–19:05</td><td>Creativity &amp; Art</td><td>71</td><td>Venus hour; moon in a favorable mansion</td></tr>
+            <tr><td class="num">Fri 14:00–14:55</td><td>Release &amp; Protection</td><td>64</td><td>Saturn hour, waning moon; a caution flag for starts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="limits-note">Illustration only. Scores are Astral Almanac's own reading of a historical model — see <a href="#limits">Honest limits</a>.</p>
+  </div>
+</section>
+
+<!-- HONEST LIMITS -->
+<section class="block" id="limits">
+  <div class="wrap">
+    <h2 class="section-title">Honest limits</h2>
+    <p class="section-lede">An almanac is a way of paying attention. It is not an authority. Here is where the line sits.</p>
+    <div class="limits-box">
+      <p><strong>It does not predict events.</strong> Astral Almanac applies a traditional astrological framework as a reflective tool. Electional scores, planetary hours and tarot readings are drawn from a historical model and are offered for reflection and entertainment. They are not claims about what will happen, and nothing here should be treated as a forecast.</p>
+      <p><strong>It is not advice.</strong> Nothing in the app or on this page is medical, mental-health, legal, financial, or investment advice. Do not use it to decide about your health, your money, a contract, or a legal matter. If you need help with any of those, talk to a qualified professional.</p>
+      <p><strong>The ephemeris is an approximation.</strong> Positions are computed on the device from a compact model and can differ from an authoritative ephemeris by roughly a degree; Pluto and other slow bodies are the roughest. It is not an observatory-grade tool and should not be used for navigation, timing of astronomical events, or any application where precision matters.</p>
+      <p><strong>Different readings are normal.</strong> Traditional sources disagree with each other. Where the app has to choose — a house system, a category's ruling planet, a mansion note — it makes a choice and says so.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY STRIP -->
+<section class="block" id="privacy">
+  <div class="wrap">
+    <h2 class="section-title">Everything stays on your phone</h2>
+    <p class="section-lede">There is no server behind Astral Almanac. That is not a marketing line — it is how the app is built. Nothing you type is transmitted anywhere.</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h3>No account</h3>
+        <p>No sign-up, no email, no password, no login. Open the app and start writing. There is nothing for us to lose, because we never receive it.</p>
+      </div>
+      <div class="trust-item">
+        <h3>No trackers</h3>
+        <p>No analytics SDK, no crash reporter, no advertising ID, no third-party fonts or scripts. The app makes no network calls.</p>
+      </div>
+      <div class="trust-item">
+        <h3>Yours to delete</h3>
+        <p>Profile, journal entries, activities and tarot draws live in the app's local storage on your device. Use <strong>Delete all data</strong> in Profile, or uninstall the app — both remove everything.</p>
+      </div>
+    </div>
+    <p class="limits-note">The full data inventory, including the fields saved with each journal entry, is written out in the <a href="privacy.html">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <h2 class="section-title">Questions</h2>
+    <p class="section-lede">Short answers. The legal pages have the long ones.</p>
+    <div class="faq-grid">
+      <div class="feature-card">
+        <h3>When can I get it?</h3>
+        <p>Astral Almanac is in pre-launch for Android. There is no Play listing yet, so the badge above does not link anywhere. This page will be updated with the listing when it exists.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Does it work offline?</h3>
+        <p>Yes. The astronomy, the planner, the journal and the tarot are all local. The app does not need a connection because it does not make one.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Where is my data stored if there is no server?</h3>
+        <p>In the app's private storage on your phone. Your profile (name, birth date and time, time zone, coordinates), journal entries with their sky snapshot, activities and tarot draws all stay there. See the <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Will there be a subscription?</h3>
+        <p>No price is set and no billing exists in this version. If a paid tier is added later, it will be announced with its terms, and the Privacy Policy and Terms will be updated before it ships.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Is this a prediction app?</h3>
+        <p>No. It shows you the traditional sky, the hours and the categories, and keeps your notes beside them. It does not tell you what will happen, and it does not give advice.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Who makes it?</h3>
+        <p>Avant Garde Institute LLC, in Poplar Bluff, Missouri. Support contact is shown in the footer and on the <a href="delete-account.html">data deletion page</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>Astral <span class="gold">Almanac</span></h4>
+      <p>A sky-aware journal and planner for Android. Local-first — no account, no cloud, no trackers.</p>
+      <p>Avant Garde Institute LLC<br>Poplar Bluff, Missouri</p>
+      <p>Support: <!-- TODO(owner): confirm this support address before launch; placeholder only. -->
+        <a href="mailto:support@astralalmanac.app">support@astralalmanac.app</a></p>
+      <p class="todo-note">TODO(owner): the support email above is a placeholder and must be confirmed or replaced before the Play listing goes live.</p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="delete-account.html">Delete Your Data</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#day">A day page</a></li>
+        <li><a href="#limits">Honest limits</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom" style="flex-direction:column; align-items:flex-start; gap:6px;">
+    <span class="gold" style="font-family:var(--font-display); font-size:0.95rem;">For reflection and entertainment. Not professional, financial, or health advice.</span>
+    <span>© 2026 Avant Garde Institute LLC.</span>
+    <span>Built for people who like to look up.</span>
+  </div>
+</footer>
+
+</body>
+</html>
